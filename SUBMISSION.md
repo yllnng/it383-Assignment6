@@ -1,3 +1,40 @@
+# Submission Document
+
+Repository: https://github.com/yllnng/it383-Assignment6
+
+Live App: (add live Render URL here)
+
+Submitted by: yllnng
+Date: 2026-05-25
+
+## Project Summary
+Photo Album Manager is a Django application that lets users create albums, upload photos (stored in Cloudinary), and manage their collections. The app uses Class-Based Views, Django auth, and Cloudinary for media.
+
+## What I implemented
+- Class-Based Views for album and photo CRUD (List/Create/Detail/Update/Delete).
+- Cloudinary integration for media storage (CloudinaryField).
+- User registration, profile, and login flows.
+- Local development uses SQLite; production is set up for PostgreSQL (Render).
+
+## How to run locally (quick)
+1. Create virtualenv, install requirements
+2. Copy `.env.example` to `.env` and fill credentials
+3. `python manage.py migrate`
+4. `python manage.py createsuperuser`
+5. `python manage.py runserver`
+
+## Environment variables
+See `.env.example` — include Cloudinary keys and `SECRET_KEY`. For Render include `DATABASE_URL`.
+
+## Demo account
+Create one via `python manage.py createsuperuser` or register via the site.
+
+## Notes & Known limitations
+- RBAC: Owner checks are enforced for album/photo edit/delete; a formal group-based RBAC system can be added.
+- Media: Cloudinary is required for production. Local uploads are possible for development.
+
+## Contact
+Provide a contact email or GitHub handle for grader questions.
 # Course Submission - Photo Album Management System
 
 ## Project Information

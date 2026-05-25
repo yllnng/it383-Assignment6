@@ -1,3 +1,46 @@
+# Photo Album Manager
+
+Production-ready Django Photo Album Management application.
+
+## Repo
+https://github.com/yllnng/it383-Assignment6
+
+## Live App
+Live URL: (add your Render app URL here)
+
+## Purpose
+Manage photo albums and photos with Cloudinary-backed media storage.
+
+## Quick Start (Windows)
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+copy .env.example .env
+# Edit .env to add your secrets
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+## Environment Variables
+See `.env.example` in the repository. Required keys:
+- SECRET_KEY
+- DEBUG
+- CLOUDINARY_CLOUD_NAME
+- CLOUDINARY_API_KEY
+- CLOUDINARY_API_SECRET
+- DATABASE_URL (for production on Render)
+
+## Features
+- Class-Based Views for albums and photos
+- Cloudinary integration for media storage
+- User account registration and profile
+- Owner-only protections on albums and photos
+
+## Notes for graders
+- Run `migrate` then `createsuperuser` to create a test admin.
+- If deploying to Render, set env vars and use the build/start commands in `render.yaml`.
 # Photo Album Management System
 
 A production-ready Django web application for managing photo albums with secure user authentication, cloud-based image storage, and comprehensive role-based access control. The application is designed to be deployed on Render.com with PostgreSQL and scales efficiently for multiple users.
