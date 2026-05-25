@@ -15,10 +15,22 @@ import cloudinary
 import dj_database_url
 from dotenv import load_dotenv
 
-load_dotenv()
-
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Load project-local .env only (do not auto-load .env files from parent directories)
+load_dotenv(str(BASE_DIR / '.env'))
+
+# If Cloudinary credentials are not present, try to load them from a parent .env
+# but do NOT import DATABASE_URL (to avoid accidentally using a production DB).
+parent_env = BASE_DIR.parent / '.env'
+if not os.getenv('CLOUDINARY_API_KEY') and parent_env.exists():
+    from dotenv import dotenv_values
+    parent_vals = dotenv_values(str(parent_env))
+    for k in ('CLOUDINARY_CLOUD_NAME', 'CLOUDINARY_API_KEY', 'CLOUDINARY_API_SECRET'):
+        v = parent_vals.get(k)
+        if v and not os.getenv(k):
+            os.environ[k] = v
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
@@ -27,7 +39,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.getenv('SECRET_KEY', 'default-secret-key-change-in-production')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.getenv('DEBUG', 'False') == 'True'
+# Default to True for local development when no .env is present.
+DEBUG = os.getenv('DEBUG', 'True') == 'True'
 
 ALLOWED_HOSTS = []
 if os.getenv('ALLOWED_HOSTS'):
@@ -166,8 +179,15 @@ USE_TZ = True
 
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-MEDIA_ROOT = BASE_DIR / 'media'
-MEDIA_URL = '/media/'
+# Media settings
+# During development we keep local media; in production use Cloudinary (disable local media storage)
+if DEBUG:
+    MEDIA_ROOT = BASE_DIR / 'media'
+    MEDIA_URL = '/media/'
+else:
+    # When running in production Cloudinary is used via the configured storage backend.
+    # Do not set a local MEDIA_ROOT in production to avoid storing uploads locally.
+    MEDIA_URL = '/media/'
 
 # Security Settings for Production
 SECURE_SSL_REDIRECT = not DEBUG
